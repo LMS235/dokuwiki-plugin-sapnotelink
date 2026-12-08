@@ -1,4 +1,5 @@
 <?php
+
 /**
  * DokuWiki Plugin sapnotelink (Action Component)
  *
@@ -6,27 +7,41 @@
  * @author  Florian Lamml <info@florian-lamml.de>
  */
 
-if (!defined('DOKU_INC')) die();
-class action_plugin_sapnotelink extends DokuWiki_Action_Plugin {
+use dokuwiki\Extension\ActionPlugin;
+use dokuwiki\Extension\Event;
+use dokuwiki\Extension\EventHandler;
+
+class action_plugin_sapnotelink extends ActionPlugin
+{
     /**
-     * Register the eventhandlers
+     * Register the event handlers
+     *
+     * @inheritdoc
      */
-    function register(Doku_Event_Handler $controller) {
-        if($this->getConf('sapnotelink_toolbar_icon')) $controller->register_hook('TOOLBAR_DEFINE', 'AFTER', $this, 'insert_button', array ());
+    public function register(EventHandler $controller)
+    {
+        if ($this->getConf('sapnotelink_toolbar_icon')) {
+            $controller->register_hook('TOOLBAR_DEFINE', 'AFTER', $this, 'insertButton');
+        }
     }
-	
-	/**
-	* Insert Toolbar
-    */
-    function insert_button(Doku_Event $event, $param) {
-        $event->data[] = array (
-            'type'    => 'format',
-            'title'   => $this->getLang('toolbar_icon'),
-            'icon'    => '../../plugins/sapnotelink/images/sap.gif',
-			'sample'  => '123456',
-			'open'    => 'sap#',
-			'close'   => '',
-            'block'   => false
-        );
+
+    /**
+     * Add the SAP note button to the editor toolbar
+     *
+     * @param Event $event TOOLBAR_DEFINE event
+     * @param mixed $param not used
+     * @return void
+     */
+    public function insertButton(Event $event, $param)
+    {
+        $event->data[] = [
+            'type'   => 'format',
+            'title'  => $this->getLang('toolbar_icon'),
+            'icon'   => '../../plugins/sapnotelink/images/sap.gif',
+            'sample' => '123456',
+            'open'   => 'sap#',
+            'close'  => '',
+            'block'  => false,
+        ];
     }
 }

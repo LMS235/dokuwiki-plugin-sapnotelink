@@ -6,5 +6,5 @@
  * @author Myeongjin <aranet100@gmail.com>
  */
 
-$lang['sapnoteurl']            = 'SAP 노트 URL, 기본값 https://service.sap.com/sap/support/notes';
+$lang['sapnoteurl']            = 'SAP 노트 URL, 기본값 https://me.sap.com/notes';
 $lang['sapnotelink_toolbar_icon'] = '도구 모음 아이콘 보이기';

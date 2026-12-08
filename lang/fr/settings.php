@@ -5,5 +5,5 @@
  * @author Florian Lamml <info@florian-lamml.de>
  */
 
-$lang['sapnoteurl']            = 'La note SAP URL, par défaut https://service.sap.com/sap/support/notes';
+$lang['sapnoteurl']            = 'La note SAP URL, par défaut https://me.sap.com/notes';
 $lang['sapnotelink_toolbar_icon'] = 'Afficher la barre d\'outils Icône';

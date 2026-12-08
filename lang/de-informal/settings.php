@@ -5,5 +5,5 @@
  * @author Florian Lamml <info@florian-lamml.de>
  */
 
-$lang['sapnoteurl']           		= 'SAP Hinweis URL, Standard https://service.sap.com/sap/support/notes';
+$lang['sapnoteurl']           		= 'SAP Hinweis URL, Standard https://me.sap.com/notes';
 $lang['sapnotelink_toolbar_icon']	= 'Zeige Toolbar Icon';

@@ -5,5 +5,5 @@
  *
  * @author Bartek S <sadupl@gmail.com>
  */
-$lang['sapnoteurl']            = 'Adres URL notatki SAP, domyślnie https://service.sap.com/sap/support/notes';
+$lang['sapnoteurl']            = 'Adres URL notatki SAP, domyślnie https://me.sap.com/notes';
 $lang['sapnotelink_toolbar_icon'] = 'Pokaż ikonę paska narzędzi';
