@@ -5,5 +5,5 @@
  * @author Florian Lamml <info@florian-lamml.de>
  */
 
-$lang['sapnoteurl']           		= 'SAP Hinweis URL, Standard https://me.sap.com/notes';
-$lang['sapnotelink_toolbar_icon']	= 'Zeige Toolbar Icon';
+$lang['sapnoteurl']           		= 'URL der SAP-Hinweise, die Hinweisnummer wird angehängt (Standard: <code>https://me.sap.com/notes</code>)';
+$lang['sapnotelink_toolbar_icon']	= 'Schaltfläche in der Werkzeugleiste anzeigen';

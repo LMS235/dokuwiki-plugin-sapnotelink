@@ -7,4 +7,4 @@
  */
 
 $lang['url_alt']               = 'SAP 노트';
-$lang['toolbar_icon']          = 'SAP 노드 넣기';
+$lang['toolbar_icon']          = 'SAP 노트 넣기';

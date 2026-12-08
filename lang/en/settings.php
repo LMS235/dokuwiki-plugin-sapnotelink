@@ -5,5 +5,5 @@
  * @author Florian Lamml <info@florian-lamml.de>
  */
 
-$lang['sapnoteurl']      			= 'SAP note URL, default https://me.sap.com/notes';
-$lang['sapnotelink_toolbar_icon']	= 'Show Toolbar Icon';
+$lang['sapnoteurl']      			= 'URL of the SAP notes, the note number is appended (default: <code>https://me.sap.com/notes</code>)';
+$lang['sapnotelink_toolbar_icon']	= 'Show toolbar button';
