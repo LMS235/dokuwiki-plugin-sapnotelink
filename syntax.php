@@ -32,13 +32,17 @@ class syntax_plugin_sapnotelink extends SyntaxPlugin
     }
 
     /**
-     * Matches SAP# or sap# followed by 1 - 10 digits (longer numbers are not linked)
+     * Matches SAP# or sap# followed by 1 - 10 digits, not inside a word (longer numbers are not linked)
      *
      * @inheritdoc
      */
     public function connectTo($mode)
     {
-        $this->Lexer->addSpecialPattern('(?:SAP|sap)#[0-9]{1,10}(?![0-9])', $mode, 'plugin_sapnotelink');
+        $this->Lexer->addSpecialPattern(
+            '(?<![A-Za-z0-9_])(?:SAP|sap)#[0-9]{1,10}(?![0-9])',
+            $mode,
+            'plugin_sapnotelink'
+        );
     }
 
     /**
@@ -58,28 +62,19 @@ class syntax_plugin_sapnotelink extends SyntaxPlugin
         if ($note === '') return false;
 
         if ($format === 'xhtml') {
-            $url = rtrim($this->getConf('sapnoteurl'), '/') . '/' . $note;
-            $alt = trim($this->getLang('url_alt')) . ' ' . $note;
+            $url = rtrim((string)$this->getConf('sapnoteurl'), '/') . '/' . $note;
 
+            // the link text is "<icon alt> <number>", e.g. "SAP Note 1234"
             $renderer->doc .= '<a href="' . hsc($url) . '" target="_blank" rel="noopener noreferrer">'
                 . '<img src="' . DOKU_BASE . 'lib/plugins/sapnotelink/images/sap.gif"'
-                . ' width="16" height="16" alt="' . hsc($alt) . '" /> '
+                . ' width="16" height="16" alt="' . hsc(trim($this->getLang('url_alt'))) . '" /> '
                 . $note . '</a>';
             return true;
         }
 
-        if ($format === 'odt') {
-            if (class_exists('ODTDocument')) {
-                // redesigned dokuwiki-plugin-odt
-                $renderer->cdata($note);
-            } else {
-                // "old" dokuwiki-plugin-odt
-                $renderer->doc .= $note;
-            }
-            return true;
-        }
-
-        return false;
+        // all other formats (ODT export, metadata, ...) get the plain note number
+        $renderer->cdata($note);
+        return true;
     }
 
     /**
