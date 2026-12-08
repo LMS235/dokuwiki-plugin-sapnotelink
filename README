@@ -1,9 +1,18 @@
 sapnotelink Plugin for DokuWiki
 
-simply create links to sap notes
+Simply create links to SAP notes.
 
-convert SAP#1234 or sap#1234 directly to https://me.sap.com/notes/1234
-(the base URL can be changed in the configuration manager)
+Converts SAP#1234 or sap#1234 (1 to 10 digits) into a link to
+https://me.sap.com/notes/1234
+
+Configuration (configuration manager):
+
+  sapnoteurl                URL of the SAP notes, the note number is appended
+                            (default https://me.sap.com/notes)
+  sapnotelink_toolbar_icon  show a button in the editor toolbar
+
+Numbers inside words (e.g. mysap#1234) and numbers with more than 10 digits
+are not linked. Other export formats (e.g. ODT) get the plain note number.
 
 Requires DokuWiki 2020-07-29 "Hogfather" or newer.
 
@@ -14,7 +23,7 @@ If you install this plugin manually, make sure it is installed in
 lib/plugins/sapnotelink/ - if the folder is called different it
 will not work!
 
-Please refer to http://www.dokuwiki.org/plugins for additional info
+Please refer to https://www.dokuwiki.org/plugins for additional info
 on how to install plugins in DokuWiki.
 
 ----

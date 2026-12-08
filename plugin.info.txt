@@ -1,7 +1,7 @@
 base   sapnotelink
 author Florian Lamml
 email  info@florian-lamml.de
-date   2026-12-08
+date   2026-12-09
 name   sapnotelink plugin
-desc   simply create links to sap notes
-url    http://www.dokuwiki.org/plugin:sapnotelink
+desc   Simply create links to SAP notes
+url    https://www.dokuwiki.org/plugin:sapnotelink
