@@ -7,7 +7,10 @@ DokuWiki plugin that turns `SAP#1234` into a link to the SAP note.
 All documentation for this plugin can be found at
 https://www.dokuwiki.org/plugin:sapnotelink
 
-Requires DokuWiki 2020-07-29 "Hogfather" or newer.
+Requires DokuWiki 2022-07-31 "Igor" or newer.
+
+> **Announcement:** releases from 2027 on will require DokuWiki 2026-07-14 "Mort" or newer.
+> Please update DokuWiki in time; the current release keeps working on older versions.
 
 ## Syntax
 
@@ -48,6 +51,7 @@ See https://www.dokuwiki.org/plugins for additional info on how to install plugi
 
 ### 2026-12-09
 
+- Minimum DokuWiki version 2022-07-31 "Igor"; announcement: "Mort" from 2027 on
 - The link text reads "SAP Note 1234" (the image alt text no longer repeats the number)
 - All export formats besides XHTML get the plain note number
 - Corrected translations (ko, de), clearer setting texts
