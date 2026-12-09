@@ -39,9 +39,21 @@ class SyntaxTest extends DokuWikiTest
 
     public function testNoLink(): void
     {
-        $html = $this->render('sap#12345678901 mysap#99 Sap#5 SAP#');
+        $html = $this->render('sap#12345678901 Sap#5 SAP#');
         $this->assertStringNotContainsString('<a ', $html);
         $this->assertStringContainsString('sap#12345678901', $html);
+    }
+
+    /**
+     * Compatibility: links inside formatting and directly after other characters, like in former versions
+     */
+    public function testLinkInFormattingAndWords(): void
+    {
+        $html = $this->render('__SAP#11__ **SAP#22** mysap#33 Hinweis:SAP#44');
+
+        foreach (['11', '22', '33', '44'] as $note) {
+            $this->assertStringContainsString('href="https://me.sap.com/notes/' . $note . '"', $html);
+        }
     }
 
     public function testConfiguredUrl(): void

@@ -17,7 +17,7 @@ Requires DokuWiki 2020-07-29 "Hogfather" or newer.
 | `sap#1234`  | same, lower case                                               |
 
 - The note number has 1 to 10 digits. Longer numbers are not linked.
-- Numbers inside words (e.g. `mysap#1234`) and mixed case (`Sap#1234`) are not linked.
+- Mixed case (`Sap#1234`) is not linked.
 - The link opens in a new window. Other export formats (e.g. ODT) get the plain note number.
 
 ## Configuration
@@ -30,6 +30,14 @@ Requires DokuWiki 2020-07-29 "Hogfather" or newer.
 Older locations of the SAP notes, if needed: `https://launchpad.support.sap.com/#/notes`,
 `https://service.sap.com/sap/support/notes`.
 
+## Compatibility
+
+An update must not change pages that work: the same wiki text is linked as before, configuration
+and toolbar button are unchanged. Changed on purpose, because it was broken before:
+
+- The configured URL is escaped in the link (characters like `"` broke the page before).
+- Export formats besides XHTML get the plain note number (before: nothing).
+
 ## Installation
 
 Install the plugin with the extension manager. If you install it manually, make sure it is
@@ -40,7 +48,6 @@ See https://www.dokuwiki.org/plugins for additional info on how to install plugi
 
 ### 2026-12-09
 
-- Note numbers inside words (`mysap#1234`) are no longer linked
 - The link text reads "SAP Note 1234" (the image alt text no longer repeats the number)
 - All export formats besides XHTML get the plain note number
 - Corrected translations (ko, de), clearer setting texts

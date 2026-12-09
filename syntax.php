@@ -32,14 +32,14 @@ class syntax_plugin_sapnotelink extends SyntaxPlugin
     }
 
     /**
-     * Matches SAP# or sap# followed by 1 - 10 digits, not inside a word (longer numbers are not linked)
+     * Matches SAP# or sap# followed by 1 - 10 digits (longer numbers are not linked)
      *
      * @inheritdoc
      */
     public function connectTo($mode)
     {
         $this->Lexer->addSpecialPattern(
-            '(?<![A-Za-z0-9_])(?:SAP|sap)#[0-9]{1,10}(?![0-9])',
+            '(?:SAP|sap)#[0-9]{1,10}(?![0-9])',
             $mode,
             'plugin_sapnotelink'
         );
