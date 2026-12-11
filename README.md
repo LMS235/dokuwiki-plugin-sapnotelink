@@ -49,7 +49,7 @@ See https://www.dokuwiki.org/plugins for additional info on how to install plugi
 
 ## Changes
 
-### 2026-12-09
+### 2026-12-11
 
 - Minimum DokuWiki version 2022-07-31 "Igor"; announcement: "Mort" from 2027 on
 - The link text reads "SAP Note 1234" (the image alt text no longer repeats the number)
