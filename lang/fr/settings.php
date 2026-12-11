@@ -6,4 +6,4 @@
  */
 
 $lang['sapnoteurl']            = 'La note SAP URL, par défaut https://me.sap.com/notes';
-$lang['sapnotelink_toolbar_icon'] = 'Afficher la barre d\'outils Icône';
+$lang['sapnotelink_toolbar_icon'] = 'Afficher le bouton dans la barre d\'outils';

@@ -6,4 +6,4 @@
  */
 
 $lang['url_alt'] 			= 'SAP Note';
-$lang['toolbar_icon'] 		= 'Insert SAP Note';
+$lang['toolbar_icon'] 		= 'Insert SAP note';
